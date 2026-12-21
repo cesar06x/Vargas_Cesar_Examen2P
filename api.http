@@ -1,0 +1,87 @@
+### Variables
+@baseUrl = http://localhost:3000/api
+
+### 1. Verificar salud de la API y conexión a MySQL
+GET {{baseUrl}}/health
+
+### 2. Obtener estadísticas de operación
+GET {{baseUrl}}/estadisticas
+
+### 3. Listar vuelos (ordenados por fecha de salida, paginados)
+GET {{baseUrl}}/vuelos?page=1&limit=10
+
+### 4. Filtrar vuelos por origen y destino
+GET {{baseUrl}}/vuelos?origen=UIO&destino=GYE
+
+### 5. Filtrar vuelos por estado y rango de fechas
+GET {{baseUrl}}/vuelos?estado=programado&fecha_desde=2026-12-22&fecha_hasta=2026-12-24
+
+### 6. Consultar un vuelo específico por ID
+GET {{baseUrl}}/vuelos/1
+
+### 7. Registrar un nuevo vuelo (201 Created)
+POST {{baseUrl}}/vuelos
+Content-Type: application/json
+
+{
+  "numero_vuelo": "EC1099",
+  "aerolinea": "Aerolínea Regional Andina",
+  "origen": "UIO",
+  "destino": "SCY",
+  "fecha_salida": "2026-12-25 08:00:00",
+  "fecha_llegada": "2026-12-25 10:15:00",
+  "estado": "programado",
+  "capacidad": 160,
+  "precio_base": 255.00
+}
+
+### 8. Prueba de validación (400 Bad Request: destino igual a origen y fecha inválida)
+POST {{baseUrl}}/vuelos
+Content-Type: application/json
+
+{
+  "numero_vuelo": "INVALIDO",
+  "aerolinea": "",
+  "origen": "UIO",
+  "destino": "UIO",
+  "fecha_salida": "2026-12-25 10:00:00",
+  "fecha_llegada": "2026-12-25 09:00:00",
+  "estado": "programado",
+  "capacidad": 0,
+  "precio_base": -10
+}
+
+### 9. Prueba de unicidad (409 Conflict: numero_vuelo duplicado)
+POST {{baseUrl}}/vuelos
+Content-Type: application/json
+
+{
+  "numero_vuelo": "EC1001",
+  "aerolinea": "Aerolínea Regional Andina",
+  "origen": "UIO",
+  "destino": "GYE",
+  "fecha_salida": "2026-12-26 07:00:00",
+  "fecha_llegada": "2026-12-26 07:50:00",
+  "estado": "programado",
+  "capacidad": 150,
+  "precio_base": 80.00
+}
+
+### 10. Actualizar un vuelo existente (200 OK)
+PUT {{baseUrl}}/vuelos/1
+Content-Type: application/json
+
+{
+  "numero_vuelo": "EC1001",
+  "aerolinea": "Aerolínea Regional Andina",
+  "origen": "UIO",
+  "destino": "GYE",
+  "fecha_salida": "2026-12-22 06:30:00",
+  "fecha_llegada": "2026-12-22 07:20:00",
+  "estado": "en_vuelo",
+  "capacidad": 150,
+  "precio_base": 82.00
+}
+
+### 11. Eliminar un vuelo por ID (200 OK)
+DELETE {{baseUrl}}/vuelos/13
